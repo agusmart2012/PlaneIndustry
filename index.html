@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlaneIndustry — Recomendador de Aviones</title>
+  <meta name="description" content="Encontrá el avión ideal según tu presupuesto, uso y características. Recomendaciones personalizadas de aeronaves." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo" id="logo-home">
+        <span class="logo-mark" aria-hidden="true">✈</span>
+        <span class="logo-text">Plane<span>Industry</span></span>
+      </a>
+      <nav class="nav">
+        <a href="#recomendador">Recomendador</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#como-funciona">Cómo funciona</a>
+      </nav>
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-compare" hidden>
+        Comparar <span class="badge" id="compare-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">Asesor de compra de aeronaves</p>
+        <h1>Encontrá el avión ideal<br /><em>según tu presupuesto</em></h1>
+        <p class="hero-lead">
+          Filtrá por presupuesto, autonomía, asientos y uso previsto.
+          Te devolvemos un ranking personalizado con puntaje de compatibilidad.
+        </p>
+        <div class="hero-actions">
+          <a href="#recomendador" class="btn btn-primary">Empezar recomendación</a>
+          <a href="#catalogo" class="btn btn-secondary">Ver catálogo</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <strong id="stat-count">—</strong>
+            <span>modelos</span>
+          </div>
+          <div class="stat">
+            <strong>6</strong>
+            <span>categorías</span>
+          </div>
+          <div class="stat">
+            <strong>$80k–$75M</strong>
+            <span>rango de precios</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recomendador -->
+    <section class="section" id="recomendador">
+      <div class="container">
+        <div class="section-head">
+          <h2>Recomendador inteligente</h2>
+          <p>Ajustá los filtros. El ranking se actualiza al instante.</p>
+        </div>
+
+        <div class="recommender-layout">
+          <aside class="filters card" id="filters-panel">
+            <div class="filters-header">
+              <h3>Tus preferencias</h3>
+              <button type="button" class="link-btn" id="btn-reset">Restablecer</button>
+            </div>
+
+            <div class="field">
+              <label for="budget">
+                Presupuesto máximo
+                <span class="field-value" id="budget-label">USD 2.000.000</span>
+              </label>
+              <input type="range" id="budget" min="80000" max="75000000" step="10000" value="2000000" />
+              <div class="range-ends">
+                <span>$80k</span>
+                <span>$75M</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="budget-min">Presupuesto mínimo (opcional)</label>
+              <input type="number" id="budget-min" min="0" step="10000" placeholder="Sin mínimo" class="input" />
+            </div>
+
+            <div class="field">
+              <label for="purpose">Uso principal</label>
+              <select id="purpose" class="input">
+                <option value="any">Cualquiera</option>
+                <option value="personal">Uso personal / recreativo</option>
+                <option value="business">Negocios / ejecutivo</option>
+                <option value="training">Entrenamiento de pilotos</option>
+                <option value="charter">Charter / transporte</option>
+                <option value="cargo">Carga ligera</option>
+                <option value="utility">Utilitario / STOL</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Tipo de aeronave</label>
+              <div class="chip-group" id="type-filters">
+                <label class="chip"><input type="checkbox" value="piston" checked /> Pistón</label>
+                <label class="chip"><input type="checkbox" value="turboprop" checked /> Turbohélice</label>
+                <label class="chip"><input type="checkbox" value="light-jet" checked /> Jet ligero</label>
+                <label class="chip"><input type="checkbox" value="midsize-jet" checked /> Jet mediano</label>
+                <label class="chip"><input type="checkbox" value="heavy-jet" checked /> Jet pesado</label>
+                <label class="chip"><input type="checkbox" value="helicopter" checked /> Helicóptero</label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="seats">
+                Asientos mínimos
+                <span class="field-value" id="seats-label">2</span>
+              </label>
+              <input type="range" id="seats" min="1" max="19" step="1" value="2" />
+            </div>
+
+            <div class="field">
+              <label for="range">
+                Autonomía mínima (nm)
+                <span class="field-value" id="range-label">300</span>
+              </label>
+              <input type="range" id="range" min="100" max="7000" step="50" value="300" />
+            </div>
+
+            <div class="field">
+              <label for="speed">
+                Velocidad de crucero mín. (kt)
+                <span class="field-value" id="speed-label">100</span>
+              </label>
+              <input type="range" id="speed" min="80" max="550" step="10" value="100" />
+            </div>
+
+            <div class="field">
+              <label for="newness">Condición preferida</label>
+              <select id="newness" class="input">
+                <option value="any">Nuevo o usado</option>
+                <option value="new">Preferir nuevo / actual</option>
+                <option value="used">Preferir usados (mejor valor)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="priority">Prioridad al rankear</label>
+              <select id="priority" class="input">
+                <option value="balanced">Equilibrado</option>
+                <option value="value">Mejor relación precio/prestaciones</option>
+                <option value="performance">Máximo rendimiento</option>
+                <option value="economy">Menor costo operativo</option>
+                <option value="luxury">Confort y prestigio</option>
+              </select>
+            </div>
+
+            <div class="filter-tip">
+              <strong>Tip:</strong> el puntaje combina precio, autonomía, asientos y uso. Un 85%+ es una excelente coincidencia.
+            </div>
+          </aside>
+
+          <div class="results-area">
+            <div class="results-toolbar">
+              <p class="results-summary" id="results-summary">Cargando…</p>
+              <div class="sort-wrap">
+                <label for="sort">Ordenar</label>
+                <select id="sort" class="input input-sm">
+                  <option value="match">Mejor match</option>
+                  <option value="price-asc">Precio ↑</option>
+                  <option value="price-desc">Precio ↓</option>
+                  <option value="range">Autonomía</option>
+                  <option value="speed">Velocidad</option>
+                </select>
+              </div>
+            </div>
+            <div class="results-grid" id="results-grid"></div>
+            <p class="empty-state" id="empty-state" hidden>
+              No hay aviones con esos filtros. Probá subir el presupuesto o bajar asientos / autonomía.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo completo -->
+    <section class="section section-alt" id="catalogo">
+      <div class="container">
+        <div class="section-head">
+          <h2>Catálogo completo</h2>
+          <p>Todos los modelos de la base, sin filtrar por match.</p>
+        </div>
+        <div class="catalog-toolbar">
+          <input type="search" id="search" class="input" placeholder="Buscar por modelo, fabricante o tag…" />
+        </div>
+        <div class="results-grid" id="catalog-grid"></div>
+      </div>
+    </section>
+
+    <!-- Cómo funciona -->
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <div class="section-head">
+          <h2>Cómo funciona</h2>
+          <p>Un motor de scoring transparente, no una caja negra.</p>
+        </div>
+        <div class="steps">
+          <article class="step card">
+            <span class="step-num">01</span>
+            <h3>Definís tu perfil</h3>
+            <p>Presupuesto, uso (negocios, personal, escuela), asientos y autonomía que necesitás.</p>
+          </article>
+          <article class="step card">
+            <span class="step-num">02</span>
+            <h3>Filtramos la flota</h3>
+            <p>Descartamos modelos fuera de presupuesto, tipo o requisitos mínimos duros.</p>
+          </article>
+          <article class="step card">
+            <span class="step-num">03</span>
+            <h3>Rankeamos por match</h3>
+            <p>Cada avión recibe un % según precio residual, prestaciones, costo operativo y afinidad de uso.</p>
+          </article>
+          <article class="step card">
+            <span class="step-num">04</span>
+            <h3>Comparás y decidís</h3>
+            <p>Abrí el detalle, sumá hasta 3 al comparador y elegí con datos claros.</p>
+          </article>
+        </div>
+        <p class="disclaimer">
+          Los precios son estimaciones de mercado (nuevo o usado típico) en USD y pueden variar según año, horas y equipamiento.
+          No constituye asesoramiento de compra ni valuación formal. Siempre consultá un broker aeronáutico y un inspector técnico (pre-buy).
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="logo">
+        <span class="logo-mark" aria-hidden="true">✈</span>
+        <span class="logo-text">Plane<span>Industry</span></span>
+      </div>
+      <p>Recomendaciones de compra de aeronaves · Demo interactiva</p>
+    </div>
+  </footer>
+
+  <!-- Modal detalle -->
+  <dialog class="modal" id="detail-modal">
+    <div class="modal-inner">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Cerrar">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </dialog>
+
+  <!-- Modal comparador -->
+  <dialog class="modal modal-wide" id="compare-modal">
+    <div class="modal-inner">
+      <button type="button" class="modal-close" id="compare-close" aria-label="Cerrar">×</button>
+      <h2 class="modal-title">Comparador</h2>
+      <div id="compare-body" class="compare-table-wrap"></div>
+    </div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
